@@ -22,7 +22,7 @@ Print files and photos: [MakerWorld](https://makerworld.com/en/models/3561311-ov
 | `plate/print/` | **What to print:** `oven-plate-v5-H2C-PLA.gcode.3mf` (H2C, PLA, gyroid 15%), plus the print-orientation files. |
 | `plate/versions/` | Earlier versions, v1–v4, with their print files (v3 also has an X1C file, rotated 45° to fit that bed). |
 | `firmware/` | The clock firmware: a fork of [papyrix-reader](https://github.com/bigbag/papyrix-reader) by bigbag (MIT), with its full history. |
-| `tools/` | `make-clock-font.py`, which turns a TTF into the clock's digit bitmaps. |
+| `tools/` | `make-clock-font.py`, which turns a TTF into the clock's digit bitmaps, and `update-wifi-password.py`, which changes the Wi-Fi password on the microSD card. |
 | `images/` | Renders of the plate and the clock face. |
 
 ## The plate
@@ -54,7 +54,7 @@ Each time the clock syncs the time it is already on Wi-Fi, so it also POSTs its 
 - Reports follow the Auto sync setting (every 3, 6 or 24 hours).
 - Home Assistant side: a trigger-based template sensor on that webhook (`local_only: true`), plus alerts below 20% and 10% and when nothing has arrived for 50 hours.
 
-Wi-Fi networks are set up on the device (Settings › Wi-Fi) and saved on its microSD card.
+Wi-Fi networks are set up on the device (Settings › Wi-Fi) and saved on its microSD card. To change the password from a Mac instead, put the card in and run `python3 tools/update-wifi-password.py`.
 
 ### Build and flash
 
